@@ -59,25 +59,51 @@ export default function Page() {
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-spy]'))
     const chaptersEls = Array.from(document.querySelectorAll<HTMLElement>('[data-chapter]'))
+    const targets = [...sections, ...chaptersEls]
+    let observer: IntersectionObserver | null = null
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return
-          const { spy, chapter } = (entry.target as HTMLElement).dataset
-          if (spy) setActiveSection(spy)
-          if (chapter) setActiveChapter(chapter)
-        })
-      },
-      { rootMargin: '-45% 0px -50% 0px', threshold: 0 },
-    )
+    // rootMargin percentages resolve against viewport width, so derive the
+    // observation band in pixels from the viewport height and rebuild on resize.
+    const build = () => {
+      observer?.disconnect()
+      const vh = window.innerHeight
+      const top = -Math.round(vh * 0.45)
+      const bottom = -Math.round(vh * 0.5)
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return
+            const { spy, chapter } = (entry.target as HTMLElement).dataset
+            if (spy) setActiveSection(spy)
+            if (chapter) setActiveChapter(chapter)
+          })
+        },
+        { rootMargin: `${top}px 0px ${bottom}px 0px`, threshold: 0 },
+      )
+      targets.forEach((el) => observer?.observe(el))
+    }
 
-    ;[...sections, ...chaptersEls].forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
+    build()
+    window.addEventListener('resize', build)
+    return () => {
+      window.removeEventListener('resize', build)
+      observer?.disconnect()
+    }
   }, [])
 
   useEffect(() => {
     const reveals = Array.from(document.querySelectorAll<HTMLElement>('.reveal'))
+    const vh = window.innerHeight
+    const pending: HTMLElement[] = []
+
+    // Mark anything already on screen before hiding, so the first paint never flashes.
+    document.documentElement.classList.add('reveal-on')
+    reveals.forEach((el) => {
+      const rect = el.getBoundingClientRect()
+      if (rect.top < vh * 0.92) el.classList.add('is-in')
+      else pending.push(el)
+    })
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -87,9 +113,9 @@ export default function Page() {
           }
         })
       },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+      { rootMargin: '0px 0px -64px 0px', threshold: 0.08 },
     )
-    reveals.forEach((el) => observer.observe(el))
+    pending.forEach((el) => observer.observe(el))
     return () => observer.disconnect()
   }, [])
 

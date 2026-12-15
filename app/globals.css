@@ -617,12 +617,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* ---------- reveal ---------- */
 
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
-.reveal.is-in { opacity: 1; transform: none; }
+/* content is visible by default; only hide it once the reveal script is running */
+html.reveal-on .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+html.reveal-on .reveal.is-in { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
+  html.reveal-on .reveal { opacity: 1; transform: none; transition: none; }
   .progress { animation: none; transform: scaleX(0); }
   * { transition-duration: 0.01ms !important; }
 }
