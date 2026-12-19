@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@500;600&display=swap');
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
@@ -41,6 +41,9 @@
   --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --display: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
   --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --headline: 'Syne', 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --editorial: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --hand: 'Caveat', 'Segoe Print', cursive;
 }
 
 :root[data-theme="dark"] {
@@ -238,10 +241,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   margin-bottom: 18px;
 }
 .display {
+  font-family: var(--headline);
   font-size: clamp(2rem, 3.4vw, 2.85rem);
-  font-weight: 500;
-  line-height: 1.06;
-  letter-spacing: -0.028em;
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
   text-wrap: balance;
 }
 .lede {
@@ -280,19 +284,29 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .hero-kicker span { color: var(--accent); }
 
 .hero h1 {
-  font-size: clamp(2.7rem, 6.1vw, 5rem);
-  font-weight: 500;
-  line-height: 0.98;
-  letter-spacing: -0.045em;
+  font-family: var(--headline);
+  font-size: clamp(2.3rem, 4.35vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.0;
+  letter-spacing: -0.055em;
   margin: 26px 0 0;
   padding-bottom: 6px;
 }
 .hero h1 > span { display: block; }
+.hero h1 .accent {
+  font-family: var(--editorial);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.14em;
+  letter-spacing: -0.015em;
+  line-height: 0.8;
+}
 
 .hero-sub {
   margin-top: 26px;
   max-width: 44ch;
   font-family: var(--serif);
+  font-style: italic;
   font-size: 18.5px;
   line-height: 1.62;
   color: var(--soft);
@@ -470,12 +484,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .chapter-meta .rule { flex: 1; height: 1px; background: var(--line); }
 .chapter h3 {
-  font-size: 25px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.22;
+  font-family: var(--editorial);
+  font-size: 33px;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  line-height: 1.08;
   margin: 18px 0 18px;
-  max-width: 26ch;
+  max-width: 24ch;
 }
 .chapter p {
   font-family: var(--serif);
@@ -494,11 +509,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   border-left: 2px solid var(--accent);
   background: var(--accent-soft);
   border-radius: 0 8px 8px 0;
-  color: var(--muted) !important;
-  font-family: var(--mono) !important;
-  font-size: 11.5px !important;
-  line-height: 1.6 !important;
-  letter-spacing: 0.02em;
+  color: var(--accent) !important;
+  font-family: var(--hand) !important;
+  font-size: 21px !important;
+  line-height: 1.3 !important;
+  letter-spacing: 0.01em;
+  transform: rotate(-1.2deg);
+  transform-origin: left center;
 }
 
 .quote {
@@ -510,10 +527,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   background: var(--panel);
 }
 .quote p {
-  font-size: 19px;
-  line-height: 1.6;
+  font-family: var(--editorial);
+  font-size: 25px;
+  line-height: 1.35;
   color: var(--text);
-  max-width: 46ch;
+  max-width: 44ch;
 }
 .quote cite {
   display: block;
@@ -554,7 +572,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .work-card:hover { border-color: var(--line-strong); transform: translateY(-2px); background: var(--card-bg-hover); }
 .work-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .work-num { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: var(--muted); }
-.work-card h3 { font-size: 18.5px; font-weight: 500; letter-spacing: -0.015em; }
+.work-card h3 { font-family: var(--headline); font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
 .work-card p { font-size: 13.5px; line-height: 1.55; color: var(--muted); }
 
 .status-tag {
@@ -600,7 +618,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   gap: 48px;
   align-items: start;
 }
-.now-panel h2 { font-size: clamp(1.9rem, 3vw, 2.5rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1.08; }
+.now-panel h2 { font-family: var(--headline); font-size: clamp(1.9rem, 3vw, 2.5rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.04; }
 .now-panel > div > p {
   font-family: var(--serif);
   font-size: 17.5px;
@@ -622,7 +640,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   color: var(--muted);
   text-align: center;
 }
-.stamp strong { display: block; margin-top: 6px; font-size: 16px; letter-spacing: 0.02em; color: var(--accent); }
+.stamp strong { display: block; margin-top: 2px; font-family: var(--hand); font-size: 28px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--accent); }
 
 /* ---------- bridge to sister site ---------- */
 
@@ -645,10 +663,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .footer { padding: 96px 0 40px; border-top: 1px solid var(--line); }
 .footer-top { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: end; padding-bottom: 72px; }
 .footer h2 {
+  font-family: var(--headline);
   font-size: clamp(1.9rem, 3.6vw, 2.9rem);
-  font-weight: 500;
-  letter-spacing: -0.035em;
-  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.03;
   max-width: 20ch;
 }
 .footer-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px; padding: 34px 0; border-top: 1px solid var(--line); }
