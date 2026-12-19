@@ -51,6 +51,37 @@ function LinkRow({ links }: { links: { label: string; href: string }[] }) {
   )
 }
 
+function Marquee({ items, reverse = false }: { items: string[]; reverse?: boolean }) {
+  const row = [...items, ...items]
+  return (
+    <div className={reverse ? 'marquee marquee-rev' : 'marquee'} aria-hidden="true">
+      <div className="marquee-track">
+        {row.map((item, i) => (
+          <span key={`${item}-${i}`}>{item}</span>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function SpinBadge() {
+  return (
+    <div className="spin-badge" aria-hidden="true">
+      <svg viewBox="0 0 100 100">
+        <defs>
+          <path id="badge-circle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
+        </defs>
+        <text>
+          <textPath href="#badge-circle" startOffset="0">
+            always cooking · ir 77 · still cooking · 9 ·
+          </textPath>
+        </text>
+      </svg>
+      <strong>9</strong>
+    </div>
+  )
+}
+
 export default function Page() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [dark, setDark] = useState(false)
@@ -176,9 +207,12 @@ export default function Page() {
 
       <section className="hero" id="top" aria-labelledby="hero-title">
         <div>
-          <span className="hero-kicker">
-            the long version <span>/</span> ayush singh
-          </span>
+          <div className="hero-topline">
+            <span className="hero-kicker">
+              the long version <span>/</span> ayush singh
+            </span>
+            <SpinBadge />
+          </div>
           <h1 id="hero-title">
             <span>i&apos;m ayush.</span>
             <span>i&apos;m 17, and i&apos;m</span>
@@ -273,6 +307,10 @@ export default function Page() {
           </div>
         </div>
       </div>
+
+      <Marquee
+        items={['always cooking', 'ir 77', 'ninth time’s the charm', 'startups', 'research', 'the long version', 'still in progress']}
+      />
 
       <section className="section" aria-labelledby="domain-title">
         <div className="shell">
@@ -414,16 +452,28 @@ export default function Page() {
           </div>
 
           <div className="work-grid">
-            {projects.map(([name, status, description], index) => (
-              <article className="work-card reveal" key={name}>
-                <div className="work-top">
-                  <span className="work-num">{String(index + 1).padStart(2, '0')}</span>
-                  <span className={`status-tag status-${status}`}>{status}</span>
-                </div>
-                <h3>{name}</h3>
-                <p>{description}</p>
-              </article>
-            ))}
+            {projects.map((project, index) => {
+              const [name, status, description, href] = project as readonly [string, string, string, string?]
+              return (
+                <article className="work-card reveal" key={name}>
+                  <div className="work-top">
+                    <span className="work-num">{String(index + 1).padStart(2, '0')}</span>
+                    <span className={`status-tag status-${status}`}>{status}</span>
+                  </div>
+                  <h3>
+                    {href ? (
+                      <a className="work-link" href={href} target="_blank" rel="noreferrer">
+                        {name}
+                        <ArrowUpRight size={15} />
+                      </a>
+                    ) : (
+                      name
+                    )}
+                  </h3>
+                  <p>{description}</p>
+                </article>
+              )
+            })}
           </div>
 
           <LinkRow
@@ -508,6 +558,11 @@ export default function Page() {
           </div>
         </div>
       </section>
+
+      <Marquee
+        reverse
+        items={['ir 77', '9', 'always cooking', 'keep the receipts', 'the kitchen never closes']}
+      />
 
       <footer className="footer" id="contact" data-spy="contact">
         <div className="shell">
