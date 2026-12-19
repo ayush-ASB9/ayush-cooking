@@ -813,6 +813,71 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   color: var(--text);
 }
 
+
+/* ---------- anime ledger ---------- */
+
+.anime-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+}
+.anime-count {
+  text-align: right;
+  flex: none;
+}
+.anime-count strong {
+  display: block;
+  font-family: var(--headline);
+  font-size: clamp(3.4rem, 7vw, 5.4rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: var(--accent);
+}
+.anime-count span {
+  display: block;
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.anime-wall {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 44px;
+}
+.anime-wall span {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card-bg);
+  color: var(--soft);
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+.anime-wall span:nth-child(3n) { font-family: var(--editorial); font-style: italic; font-size: 17px; padding: 5px 15px; letter-spacing: 0; }
+.anime-wall span:nth-child(7n) { font-family: var(--headline); font-weight: 700; font-size: 12px; letter-spacing: -0.01em; }
+.anime-wall span:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+  transform: translateY(-3px) rotate(-1deg);
+}
+.anime-wall .anime-more {
+  border-style: dashed;
+  border-color: var(--accent-border);
+  color: var(--accent);
+  font-family: var(--hand);
+  font-size: 19px;
+  padding: 4px 14px;
+}
+
 /* ---------- bridge to sister site ---------- */
 
 .bridge {
@@ -901,6 +966,8 @@ html.reveal-on .reveal.is-in { opacity: 1; transform: none; }
   .header-actions { margin-left: auto; }
   .decals { grid-template-columns: 1fr; }
   .decal + .decal { border-left: 0; border-top: 1px solid var(--line); }
+  .anime-head { flex-direction: column; align-items: flex-start; gap: 22px; }
+  .anime-count { text-align: left; }
   .nav {
     position: absolute;
     top: 61px;

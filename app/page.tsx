@@ -27,6 +27,42 @@ const externalLinks = {
   short: 'https://www.ayushasb9.vip',
 }
 
+const animeWatched = [
+  'Naruto',
+  'Bleach',
+  'Boruto',
+  'Jujutsu Kaisen',
+  'Hunter x Hunter',
+  'Monster',
+  'One Piece',
+  'Bungo Stray Dogs',
+  'Re:Zero',
+  'Kaiji',
+  'Kaiju No. 8',
+  'Vinland Saga',
+  'Tokyo Ghoul',
+  'Bucchigiri?!',
+  'Tokyo Revengers',
+  'Wind Breaker',
+  'Dororo',
+  'Hell’s Paradise',
+  'Gachiakuta',
+  'Mob Psycho 100',
+  'My 100 Bucket List',
+  'One Punch Man',
+  'My Hero Academia',
+  'Mashle: Magic and Muscles',
+  '91 Days',
+  'Gungrave',
+  'Code Geass',
+  'Pluto',
+  'Parasyte',
+  'Paranoia Agent',
+  'The Promised Neverland',
+  'Ranking of Kings',
+  'Black Butler',
+]
+
 const thinkingItems = [
   'i learn by exploring things that interest me, even before i understand them.',
   'i research unfamiliar markets and industries.',
@@ -501,6 +537,34 @@ export default function Page() {
                 <p>{item}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="anime-title">
+        <div className="shell">
+          <div className="anime-head reveal">
+            <div className="section-head" style={{ marginBottom: 0 }}>
+              <span className="label">off the clock // the watchlist</span>
+              <h2 className="display" id="anime-title">
+                things i&apos;ve watched instead of doing homework.
+              </h2>
+              <p className="lede">
+                i keep a running ledger of every anime i finish. the list below is the short version.
+              </p>
+            </div>
+            <div className="anime-count">
+              <strong>100+</strong>
+              <span>finished // still counting</span>
+            </div>
+          </div>
+          <div className="anime-wall reveal">
+            {animeWatched.map((title, i) => (
+              <span key={title} style={{ ['--i' as string]: i }}>
+                {title}
+              </span>
+            ))}
+            <span className="anime-more">+ 70 more</span>
           </div>
         </div>
       </section>
