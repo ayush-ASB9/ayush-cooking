@@ -22,8 +22,8 @@ const externalLinks = {
   theoff9: 'https://theoff9.xyz',
   club: 'https://asb9.club',
   ihateStudy: 'https://ihate.study',
-  graveyard: 'https://ayush-asb9.github.io/graveyard.html',
-  short: 'https://ayushasb9.vip',
+  graveyard: 'https://www.ayushasb9.vip/graveyard.html',
+  short: 'https://www.ayushasb9.vip',
 }
 
 const thinkingItems = [
@@ -477,13 +477,18 @@ export default function Page() {
                   </a>
                 </li>
                 <li>
-                  <a href="https://www.linkedin.com/in/ayushasb9" target="_blank" rel="noreferrer">
+                  <a href="https://www.linkedin.com/in/ayushasb9" target="_blank" rel="me noreferrer">
                     linkedin <ExternalLink size={11} />
                   </a>
                 </li>
                 <li>
-                  <a href="https://x.com/HLV_Ayush" target="_blank" rel="noreferrer">
+                  <a href="https://x.com/Ayushasb9" target="_blank" rel="me noreferrer">
                     x <ExternalLink size={11} />
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/ayush-ASB9" target="_blank" rel="me noreferrer">
+                    github <ExternalLink size={11} />
                   </a>
                 </li>
               </ul>
