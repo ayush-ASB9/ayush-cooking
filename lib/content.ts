@@ -100,6 +100,7 @@ export const projects = [
   ['LeadgerVoid', 'experimental', 'another small project from teaching myself technology by building.'],
   ['THEOFF9', 'stealth', 'something i am building right now. the concept stays private.'],
   ['ASB9 Club', 'active', 'an invite-only community for young builders, researchers, and people interested in creating things.'],
+  ['The Jailer Archive', 'active', 'movie reviews, for when you need a review before deciding what to watch.', 'https://jailer-archive.dino.icu'],
   ['quantitative research experiments', 'exploring', 'learning about quantitative research and financial markets.'],
   ['personal technology experiments', 'ongoing', 'websites, automations, conversations, and whatever else i am trying to understand.']
 ] as const
