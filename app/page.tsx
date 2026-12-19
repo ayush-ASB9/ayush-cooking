@@ -1,7 +1,8 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { ArrowDown, ArrowUpRight, ExternalLink, Menu, X } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, ExternalLink, Menu, Moon, Sun, X } from 'lucide-react'
+import { toggleTheme } from '@/lib/ink-theme'
 import { chapters, projects, testimonial } from '@/lib/content'
 
 const formatDateStamp = (date: Date) =>
@@ -52,9 +53,15 @@ function LinkRow({ links }: { links: { label: string; href: string }[] }) {
 
 export default function Page() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [dark, setDark] = useState(false)
+  const themeButton = useRef<HTMLButtonElement | null>(null)
   const [activeSection, setActiveSection] = useState('')
   const [activeChapter, setActiveChapter] = useState('01')
   const storyRef = useRef<HTMLElement | null>(null)
+
+  useEffect(() => {
+    setDark(document.documentElement.dataset.theme === 'dark')
+  }, [])
 
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-spy]'))
@@ -141,10 +148,22 @@ export default function Page() {
             </a>
           ))}
         </nav>
-        <a className="head-cta" href={externalLinks.short} target="_blank" rel="noreferrer">
-          the short version
-          <ArrowUpRight size={12} />
-        </a>
+        <div className="header-actions">
+          <button
+            ref={themeButton}
+            className="theme-toggle"
+            type="button"
+            aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+            aria-pressed={dark}
+            onClick={() => toggleTheme(themeButton.current, dark, setDark)}
+          >
+            {dark ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
+          <a className="head-cta" href={externalLinks.short} target="_blank" rel="noreferrer">
+            the short version
+            <ArrowUpRight size={12} />
+          </a>
+        </div>
         <button
           className="menu-button"
           onClick={() => setMenuOpen(!menuOpen)}
