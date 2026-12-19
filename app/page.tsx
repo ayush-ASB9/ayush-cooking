@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowDown, ArrowUpRight, ExternalLink, Menu, Moon, Sun, X } from 'lucide-react'
 import { toggleTheme } from '@/lib/ink-theme'
 import { chapters, projects, testimonial } from '@/lib/content'
+import { ConstellationLanding } from '@/components/constellation-landing'
 
 const formatDateStamp = (date: Date) =>
   [date.getMonth() + 1, date.getDate(), date.getFullYear() % 100]
@@ -241,79 +242,7 @@ export default function Page() {
         </button>
       </header>
 
-      <section className="hero" id="top" aria-labelledby="hero-title">
-        <div>
-          <div className="hero-topline">
-            <span className="hero-kicker">
-              the long version <span>/</span> ayush singh
-            </span>
-            <SpinBadge />
-          </div>
-          <h1 id="hero-title">
-            <span>i&apos;m ayush.</span>
-            <span>i&apos;m 17, and i&apos;m</span>
-            <span>
-              always <span className="accent">cooking</span> something.
-            </span>
-          </h1>
-          <p className="hero-sub">
-            i&apos;m a strategy generalist. startups, research, fundraising, technology, and the occasional
-            attempt to understand what the hell i&apos;m doing.
-          </p>
-          <div className="hero-actions">
-            <a className="button" href="#story">
-              read the story
-              <ArrowDown size={14} />
-            </a>
-            <a className="link-quiet" href={externalLinks.short} target="_blank" rel="noreferrer">
-              the short version
-              <ArrowUpRight size={13} />
-            </a>
-          </div>
-        </div>
-
-        <aside className="panel" aria-label="Current status">
-          <div className="panel-bar">
-            <span>ASB9 // CURRENT BUILD</span>
-            <span className="on">in progress</span>
-          </div>
-          <dl className="status-rows">
-            <div className="status-row">
-              <dt>status</dt>
-              <dd>online</dd>
-            </div>
-            <div className="status-row">
-              <dt>age</dt>
-              <dd>17</dd>
-            </div>
-            <div className="status-row">
-              <dt>grade</dt>
-              <dd>12th</dd>
-            </div>
-            <div className="status-row">
-              <dt>building</dt>
-              <dd>THEOFF9 (stealth)</dd>
-            </div>
-            <div className="status-row">
-              <dt>also</dt>
-              <dd>ASB9 Club</dd>
-            </div>
-            <div className="status-row">
-              <dt>studying</dt>
-              <dd>quant research, markets</dd>
-            </div>
-            <div className="status-row">
-              <dt>element</dt>
-              <dd>Ir // 77 (iridium)</dd>
-            </div>
-            <div className="status-row">
-              <dt>lucky no.</dt>
-              <dd>9</dd>
-            </div>
-          </dl>
-          <p className="status-note">not calling myself a polymath yet. but yh, on my way.</p>
-        </aside>
-      </section>
+      <ConstellationLanding />
 
       <div className="shell">
         <div className="decals reveal" aria-label="A few constants">
