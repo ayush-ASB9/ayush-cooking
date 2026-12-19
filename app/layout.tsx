@@ -32,6 +32,23 @@ const personJsonLd = {
         'https://asb9.club/',
       ],
     },
+    {
+      '@type': 'Review',
+      '@id': `${SITE_URL}/#recommendation-tanush-chintala`,
+      itemReviewed: { '@id': `${SITE_URL}/#ayush-asb9` },
+      reviewBody:
+        "Tenacious guy here! Didn't really think much of it when he first reached out to me, but he stayed hungry the entire way while working with me. He was doing things I hadn't even thought of, especially considering he had to learn everything about the US dental space in such a short period of time. Would highly recommend for any future opportunity",
+      author: {
+        '@type': 'Person',
+        name: 'Tanush Chintala',
+        jobTitle: 'Founder',
+        worksFor: {
+          '@type': 'Organization',
+          name: 'Kairos Health',
+          description: 'Y Combinator F26 startup',
+        },
+      },
+    },
   ],
 }
 
