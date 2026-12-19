@@ -1,4 +1,4 @@
-import { ArrowUpRight, Award, FileText, Globe, Star, TrendingUp } from 'lucide-react'
+import { ArrowUpRight, Award, BookOpen, Globe, Star, TrendingUp } from 'lucide-react'
 
 const externalLinks = {
   x: 'https://x.com/Ayushasb9',
@@ -147,7 +147,7 @@ type OrbitNode = {
 
 const orbitNodes: OrbitNode[] = [
   { label: 'X', href: externalLinks.x, pos: 'x', icon: <XLogo />, external: true },
-  { label: 'Resume', href: '#experience', pos: 'resume', icon: <FileText size={17} /> },
+  { label: 'Story', href: '#story', pos: 'resume', icon: <BookOpen size={17} /> },
   { label: 'Portfolio', href: externalLinks.portfolio, pos: 'portfolio', icon: <Globe size={17} />, external: true },
   { label: 'LinkedIn', href: externalLinks.linkedin, pos: 'linkedin', icon: <LinkedinLogo />, external: true },
   { label: 'GitHub', href: externalLinks.github, pos: 'github', icon: <GithubLogo />, external: true },
