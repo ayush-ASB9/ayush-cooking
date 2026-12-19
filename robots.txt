@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+
+Host: https://ayush.cooking
+Sitemap: https://ayush.cooking/sitemap.xml
