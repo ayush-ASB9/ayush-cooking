@@ -1408,3 +1408,59 @@ a.ld-project-name:hover svg { transform: translate(2px, -2px); opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   .ld-stars span { animation: none; }
 }
+
+/* off the clock + numbers panels */
+.ld-offclock-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.ld-offclock-list > li + li {
+  padding-top: 14px;
+  border-top: 1px dashed color-mix(in srgb, var(--text) 10%, transparent);
+}
+.ld-offclock-list p {
+  margin-top: 4px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: color-mix(in srgb, var(--text) 48%, transparent);
+}
+.ld-tags-anime {
+  margin-top: 8px;
+  gap: 6px;
+}
+.ld-tag-more {
+  border-style: dashed;
+  color: var(--accent);
+}
+.ld-numbers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 18px;
+}
+.ld-numbers li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ld-numbers strong {
+  font-family: var(--headline);
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: -0.03em;
+  color: var(--accent);
+  line-height: 1.05;
+}
+.ld-numbers span {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  line-height: 1.45;
+  color: color-mix(in srgb, var(--text) 48%, transparent);
+}
