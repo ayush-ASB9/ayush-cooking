@@ -1,4 +1,4 @@
-import { ArrowUpRight, Award, FileText, Globe, Star, TrendingUp } from 'lucide-react'
+import { ArrowUpRight, Award, BookOpen, Clapperboard, Globe, Star, TrendingUp } from 'lucide-react'
 
 const externalLinks = {
   x: 'https://x.com/Ayushasb9',
@@ -12,27 +12,43 @@ const externalLinks = {
 }
 
 const skills = [
-  'Fundraising advisory',
-  'Investor research',
-  'Pitch deck review',
-  'Market research',
-  'Market sizing',
-  'GTM strategy',
-  'Consumer research',
-  'Cohort and funnel reading',
-  'Retention loops',
-  'Lifecycle copy',
+  'reading pitch decks',
+  'investor research',
+  'fundraising story',
+  'market sizing',
+  'GTM research',
+  'consumer research',
+  'breaking startup ideas',
+  'anime & IP rabbit holes',
+  'writing on substack',
+  'decks that make sense',
   'AI-assisted research',
-  'Typography',
-  'JavaScript',
+  'poking at code until it works',
+  'a little JavaScript',
   'HTML/CSS',
-  'Shell',
+  'shell (self-taught)',
 ]
 
 const projects = [
   {
-    name: 'Bata study',
-    desc: 'study timer where sessions are on a public wall',
+    name: 'ASB9 Insights',
+    href: externalLinks.insights,
+    desc: 'decks + writing on the machinery under anime, sports, media and business.',
+  },
+  {
+    name: 'The Jailer Archive',
+    href: 'https://jailer-archive.dino.icu',
+    desc: 'movie reviews, for when you need one before deciding what to watch.',
+  },
+  {
+    name: 'ASB9 Club',
+    href: 'https://www.asb9.club',
+    desc: 'a free four-week cohort for nine young builders.',
+  },
+  {
+    name: 'startup idea graveyard',
+    href: 'https://www.ayushasb9.vip/graveyard.html',
+    desc: '15+ startup ideas we killed on purpose. receipts included.',
   },
   {
     name: 'THEOFF9',
@@ -42,75 +58,113 @@ const projects = [
   {
     name: 'LedgerVoid',
     href: externalLinks.ledgervoid,
-    desc: 'turns an annual report into a financial summary (paper view, sample pending)',
+    desc: 'turns an annual report into a plain-English financial summary.',
   },
   {
     name: 'XorvAI',
     href: externalLinks.xorvai,
-    desc: 'search engine that attacks a startup thesis (report format in progress)',
+    desc: 'a search engine that attacks a startup thesis.',
   },
   {
-    name: 'Vini Select',
-    desc: 'exam-practice workspace built for repeat sittings',
+    name: 'Hidden Layer Ventures',
+    desc: 'the first team. the first deal went sideways and it dissolved.',
+  },
+  {
+    name: 'Ezoraise',
+    desc: 'the first real company attempt. shut down after a brutal reality check.',
   },
 ]
 
-const achievements = [
-  'Goldman Sachs Risk Job Simulation (Forage)',
-  'Goldman Sachs Equity M&A Job Simulation (Forage)',
-  'Published seven trading rules tested over 12,080 trades, net negative after costs',
-  'Recommended by Tanush Chintala, founder of Kairos Health (YC F26)',
+const receipts = [
+  'started ASB9 Insights at 16 with decks on LinkedIn and writing on Substack',
+  'wrote my first investment memo, got cut out of the deal, kept going',
+  'helped 7+ founders across 5 countries with decks and fundraising (pro bono)',
+  '11th-grade me did two Forage sims: Goldman Sachs risk and private equity M&A',
+  'killed 15+ startup ideas with my cofounder, one obituary at a time',
+  'recommended by Tanush Chintala, founder of Kairos Health (YC F26)',
+  'tested seven trading rules over 12,080 trades. net negative after costs. kept the receipt.',
 ]
 
-const experience = [
+const chapters = [
   {
-    role: 'Founder',
-    org: 'THEOFF9',
-    dates: 'Aug 2026 – Present',
-    points: ['Builds and ships consumer products, including Vini Select.'],
-  },
-  {
-    role: 'Fundraising & M&A Advisor',
-    org: 'Independent',
-    dates: 'Jun 2026 – Present',
+    title: 'before i knew what i was doing',
+    stage: 'age 15',
     points: [
-      'Helped 7+ founders across 5 countries with fundraising strategy.',
-      'Reviewed 10+ pitch decks, pre and post raise.',
+      'youtube rabbit holes into VCs, hedge funds and private equity.',
+      'tried learning CFA and quant from lectures at 15.',
+      'then discovered Formula 1, and it was pretty damn cool.',
     ],
   },
   {
-    role: 'Project Trainee',
-    org: 'Sierra Economic Research',
-    dates: '2026',
-    points: ['Research trainee alongside independent advisory work.'],
+    title: 'ASB9 Insights and the first rabbit holes',
+    stage: '16',
+    points: [
+      'decks on LinkedIn, writing on Substack.',
+      'went down the transmedia rabbit hole in anime and sports.',
+      'wanted to understand the machinery underneath the stories.',
+    ],
   },
   {
-    role: 'GTM Research',
-    org: 'Kairos Health (YC F26)',
-    dates: 'Mar 2026 – May 2026',
-    points: ['Researched US dental practices and GTM strategy for the founder.'],
+    title: 'my first investment memo',
+    stage: 'end of 11th',
+    points: [
+      'found a startup, researched funds, wrote the memo myself.',
+      'got cut out of the deal. except that wasn\'t the end.',
+    ],
   },
   {
-    role: 'Founder & Lead Analyst',
-    org: 'ASB9 Insights',
-    dates: 'Jun 2026 – Present',
-    points: ['Independent research publication on business models and IP across AI, media, sports and gaming.'],
+    title: 'Hidden Layer Ventures, then Ezoraise',
+    stage: '11th → 12th',
+    points: [
+      'built a team with AI and LinkedIn. it fell apart.',
+      'then Ezoraise. cried after the Impactful Pitch meeting. shut it down.',
+    ],
+  },
+  {
+    title: 'seven founders, five countries, a lot of unpaid work',
+    stage: '12th grade',
+    points: [
+      '10+ pitch deck reviews, investor research, fundraising strategy.',
+      'all pro bono. learned how fundraising actually works.',
+    ],
+  },
+  {
+    title: 'a technical cofounder and 15 ideas',
+    stage: 'Hack Club',
+    points: [
+      'joined Hack Club to find a technical cofounder. found one.',
+      'explored 15+ startup ideas together. most went to the graveyard.',
+    ],
+  },
+  {
+    title: 'looking for work and trying more things',
+    stage: 'almost 17',
+    points: [
+      'reached out to a lot of Y Combinator founders.',
+      'on my 17th birthday, Tanush Chintala replied.',
+      'now teaching myself technology and still cooking.',
+    ],
   },
 ]
 
-const education = [
-  {
-    school: 'Aisha Vidhyapeeth Sr. Sec. School',
-    detail: 'Class XII, Commerce',
-    dates: '2025 – 2027',
-    note: 'still in school',
-  },
-  {
-    school: 'Kaka Mandir Public School',
-    detail: 'Class X (84.4%)',
-    dates: '2023 – 2025',
-    note: 'studied in',
-  },
+const animePicks = [
+  'Monster',
+  'One Piece',
+  'Kaiji',
+  'Pluto',
+  'Mob Psycho 100',
+  'Vinland Saga',
+  'Paranoia Agent',
+  'Code Geass',
+]
+
+const numbers = [
+  ['17', 'years old, 12th grade commerce'],
+  ['100+', 'anime finished, still counting'],
+  ['15+', 'startup ideas killed on purpose'],
+  ['7', 'founders helped across 5 countries'],
+  ['Ir 77', 'the kitchen never closes'],
+  ['9', 'favourite number'],
 ]
 
 function GithubLogo({ size = 17 }: { size?: number }) {
@@ -147,7 +201,7 @@ type OrbitNode = {
 
 const orbitNodes: OrbitNode[] = [
   { label: 'X', href: externalLinks.x, pos: 'x', icon: <XLogo />, external: true },
-  { label: 'Resume', href: '#experience', pos: 'resume', icon: <FileText size={17} /> },
+  { label: 'Story', href: '#story', pos: 'resume', icon: <BookOpen size={17} /> },
   { label: 'Portfolio', href: externalLinks.portfolio, pos: 'portfolio', icon: <Globe size={17} />, external: true },
   { label: 'LinkedIn', href: externalLinks.linkedin, pos: 'linkedin', icon: <LinkedinLogo />, external: true },
   { label: 'GitHub', href: externalLinks.github, pos: 'github', icon: <GithubLogo />, external: true },
@@ -190,21 +244,24 @@ export function ConstellationLanding() {
           <section className="ld-panel">
             <p className="ld-label">interests</p>
             <div className="ld-tags">
-              <span className="ld-tag">Startups</span>
-              <span className="ld-tag">Research</span>
+              <span className="ld-tag">startups</span>
+              <span className="ld-tag">research</span>
               <span className="ld-tag">AI</span>
+              <span className="ld-tag">anime</span>
+              <span className="ld-tag">F1</span>
+              <span className="ld-tag">transmedia</span>
+              <span className="ld-tag">movies</span>
             </div>
           </section>
 
           <section className="ld-panel ld-achievements">
-            <p className="ld-label">achievements</p>
+            <p className="ld-label">receipts</p>
             <ul>
-              {achievements.map((item, i) => (
+              {receipts.map((item, i) => (
                 <li key={item}>
-                  {i === 0 && <Award size={13} />}
-                  {i === 1 && <TrendingUp size={13} />}
-                  {i === 2 && <Star size={13} />}
-                  {i === 3 && <Star size={13} />}
+                  {(i === 0 || i === 1 || i === 4 || i === 5 || i === 6) && <Star size={13} />}
+                  {i === 2 && <TrendingUp size={13} />}
+                  {i === 3 && <Award size={13} />}
                   <span>{item}</span>
                 </li>
               ))}
@@ -214,7 +271,7 @@ export function ConstellationLanding() {
 
         <div className="ld-col ld-center">
           <section className="ld-panel ld-skills">
-            <p className="ld-label">skills</p>
+            <p className="ld-label">things i actually do</p>
             <div className="ld-tags ld-tags-skills">
               {skills.map((skill) => (
                 <span className="ld-tag" key={skill}>
@@ -257,17 +314,19 @@ export function ConstellationLanding() {
           <section className="ld-panel ld-about">
             <p className="ld-label">about</p>
             <p>
-              <strong>Ayush Singh</strong> is a 17-year-old builder from Faridabad who builds consumer
-              products and then measures them. He is strongest in fundraising advisory and investor
-              research, having helped 7+ founders across 5 countries. LedgerVoid and XorvAI are his
-              latest experiments, and the long version of the story lives right below.
+              i&apos;m <strong>ayush</strong>, 17, from a tiny village in haryana. i like figuring out
+              how stories, IP and businesses actually work underneath. i&apos;m not a programmer,
+              i&apos;m not going to pretend i am. i just really like figuring shit out. i started with
+              finance rabbit holes, made decks as ASB9 Insights, got cut out of my first deal, killed
+              my first company, helped a few founders, and now i&apos;m always cooking something. the
+              long version is right below.
             </p>
           </section>
         </div>
 
         <div className="ld-col ld-right">
           <section className="ld-panel">
-            <p className="ld-label">projects</p>
+            <p className="ld-label">things i&apos;ve cooked</p>
             <ul className="ld-projects">
               {projects.map((project) => (
                 <li key={project.name}>
@@ -290,18 +349,50 @@ export function ConstellationLanding() {
             </ul>
           </section>
 
+          <section className="ld-panel ld-offclock">
+            <p className="ld-label">off the clock</p>
+            <ul className="ld-offclock-list">
+              <li>
+                <a
+                  className="ld-project-name"
+                  href="https://jailer-archive.dino.icu"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <Clapperboard size={13} />
+                  The Jailer Archive
+                  <ArrowUpRight size={12} />
+                </a>
+                <p>movie reviews, for when you need one before deciding what to watch.</p>
+              </li>
+              <li>
+                <div className="ld-job-head">
+                  <span className="ld-job-role">anime ledger</span>
+                  <span className="ld-job-dates">100+ finished // still counting</span>
+                </div>
+                <div className="ld-tags ld-tags-anime">
+                  {animePicks.map((title) => (
+                    <span className="ld-tag" key={title}>
+                      {title}
+                    </span>
+                  ))}
+                  <span className="ld-tag ld-tag-more">+ 90 more</span>
+                </div>
+              </li>
+            </ul>
+          </section>
+
           <section className="ld-panel" id="experience">
-            <p className="ld-label">experience</p>
+            <p className="ld-label">the road so far</p>
             <ul className="ld-experience">
-              {experience.map((job) => (
-                <li key={`${job.role}-${job.org}`}>
+              {chapters.map((chapter) => (
+                <li key={chapter.title}>
                   <div className="ld-job-head">
-                    <span className="ld-job-role">{job.role}</span>
-                    <span className="ld-job-org">{job.org}</span>
-                    <span className="ld-job-dates">{job.dates}</span>
+                    <span className="ld-job-role">{chapter.title}</span>
+                    <span className="ld-job-dates">{chapter.stage}</span>
                   </div>
                   <ul className="ld-job-points">
-                    {job.points.map((point) => (
+                    {chapter.points.map((point) => (
                       <li key={point}>{point}</li>
                     ))}
                   </ul>
@@ -311,18 +402,12 @@ export function ConstellationLanding() {
           </section>
 
           <section className="ld-panel">
-            <p className="ld-label">education</p>
-            <ul className="ld-edu">
-              {education.map((school) => (
-                <li key={school.school}>
-                  <div className="ld-job-head">
-                    <span className="ld-edu-school">{school.school}</span>
-                    <span className="ld-job-dates">{school.dates}</span>
-                  </div>
-                  <div className="ld-job-head">
-                    <span className="ld-edu-detail">{school.detail}</span>
-                    <span className="ld-job-dates">{school.note}</span>
-                  </div>
+            <p className="ld-label">by the numbers</p>
+            <ul className="ld-numbers">
+              {numbers.map(([value, label]) => (
+                <li key={label}>
+                  <strong>{value}</strong>
+                  <span>{label}</span>
                 </li>
               ))}
             </ul>
