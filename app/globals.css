@@ -642,6 +642,64 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .stamp strong { display: block; margin-top: 2px; font-family: var(--hand); font-size: 28px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--accent); }
 
+
+/* ---------- decals (Ir 77 / 9 / kitchen) ---------- */
+
+.decals {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--card-bg);
+}
+.decal {
+  padding: 22px 26px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+}
+.decal + .decal { border-left: 1px solid var(--line); }
+.decal-num {
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--muted-faint);
+}
+.decal-sym {
+  font-family: var(--headline);
+  font-weight: 800;
+  font-size: 44px;
+  line-height: 1;
+  color: var(--accent);
+  min-width: 62px;
+  padding-top: 10px;
+}
+.decal-meta {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: grid;
+  gap: 5px;
+  line-height: 1.4;
+  padding-top: 10px;
+}
+.decal-meta strong {
+  font-family: var(--editorial);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 19px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text);
+}
+
 /* ---------- bridge to sister site ---------- */
 
 .bridge {
@@ -726,6 +784,8 @@ html.reveal-on .reveal.is-in { opacity: 1; transform: none; }
 @media (max-width: 760px) {
   .site-header { height: 62px; padding: 0 18px; gap: 12px; }
   .header-actions { margin-left: auto; }
+  .decals { grid-template-columns: 1fr; }
+  .decal + .decal { border-left: 0; border-top: 1px solid var(--line); }
   .nav {
     position: absolute;
     top: 61px;

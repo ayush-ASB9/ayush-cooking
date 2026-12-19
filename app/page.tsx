@@ -232,10 +232,47 @@ export default function Page() {
               <dt>studying</dt>
               <dd>quant research, markets</dd>
             </div>
+            <div className="status-row">
+              <dt>element</dt>
+              <dd>Ir // 77 (iridium)</dd>
+            </div>
+            <div className="status-row">
+              <dt>lucky no.</dt>
+              <dd>9</dd>
+            </div>
           </dl>
           <p className="status-note">not calling myself a polymath yet. but yh, on my way.</p>
         </aside>
       </section>
+
+      <div className="shell">
+        <div className="decals reveal" aria-label="A few constants">
+          <div className="decal">
+            <span className="decal-num">77</span>
+            <span className="decal-sym">Ir</span>
+            <span className="decal-meta">
+              <strong>iridium</strong>
+              atomic no. 77 // always cooking
+            </span>
+          </div>
+          <div className="decal">
+            <span className="decal-num">09</span>
+            <span className="decal-sym">9</span>
+            <span className="decal-meta">
+              <strong>favourite number</strong>
+              ninth time&apos;s the charm
+            </span>
+          </div>
+          <div className="decal">
+            <span className="decal-num">180°</span>
+            <span className="decal-sym">°C</span>
+            <span className="decal-meta">
+              <strong>kitchen status</strong>
+              preheated // never closed
+            </span>
+          </div>
+        </div>
+      </div>
 
       <section className="section" aria-labelledby="domain-title">
         <div className="shell">
@@ -260,6 +297,7 @@ export default function Page() {
                   soemtimes exparimants
                 </p>
                 <p>different disciplines, same kitchen. this site is where i keep the receipts.</p>
+                <p>menu changes weekly. fire stays at ir 77.</p>
               </div>
               <LinkRow
                 links={[
@@ -569,7 +607,7 @@ export default function Page() {
                 ayush<span className="dot">.</span>cooking
               </span>
             </a>
-            <span>© 2026 / still in progress</span>
+            <span>© 2026 / Ir 77 · 9 · still cooking</span>
           </div>
         </div>
       </footer>
